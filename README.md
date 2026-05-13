@@ -1,0 +1,1 @@
+# GitParty_Fullstack
