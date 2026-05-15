@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitParty – Detalhes do Evento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <a href="index.html" class="logo"><span class="git">Git</span><span class="party">Party</span></a>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="#" class="active">Eventos</a>
+        <a href="#">Calendário</a>
+        <a href="#">Relatórios</a>
+    </nav>
+    <div class="nav-right">
+        <button class="nav-icon-btn" title="Notificações">
+            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="nav-icon-btn" title="Perfil">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+    <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar para Home
+    </a>
+
+    <div class="details-layout">
+
+        <!-- ── Coluna principal ── -->
+        <div>
+
+            <!-- Hero image -->
+            <div class="hero-wrap" id="heroWrap">
+                <div class="hero-wrap-placeholder" id="heroPlaceholder">🎉</div>
+                <span class="hero-tag" id="heroTag">Evento</span>
+            </div>
+
+            <!-- Título + meta -->
+            <div id="detalhesEvento"></div>
+
+            <!-- Sobre -->
+            <section id="sobreSection" style="display:none;">
+                <h2 class="section-title">Sobre o Evento</h2>
+                <div class="about-box" id="sobreBox"></div>
+            </section>
+
+            <!-- Galeria -->
+            <section style="margin-top:2rem;">
+                <h2 class="section-title">Galeria de Imagens</h2>
+                <div id="galeriaImagens"></div>
+            </section>
+
+            <!-- Painel edição -->
+            <div class="edit-panel oculto" id="editPanel">
+                <h3>Editar Evento</h3>
+                <div class="form-group">
+                    <label for="nomeEdit">Nome</label>
+                    <input type="text" id="nomeEdit">
+                </div>
+                <div class="form-group">
+                    <label for="descricaoEdit">Descrição</label>
+                    <textarea id="descricaoEdit" rows="3"></textarea>
+                </div>
+                <div class="form-row" style="margin-bottom:1rem;">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="dataEdit">Data</label>
+                        <input type="datetime-local" id="dataEdit">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="capacidadeEdit">Capacidade</label>
+                        <input type="number" id="capacidadeEdit" min="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="localEdit">Local</label>
+                    <input type="text" id="localEdit">
+                </div>
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="salvarEdicao()">Salvar alterações</button>
+                    <button class="btn-secondary" onclick="cancelarEdicao()">Cancelar</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── Sidebar ── -->
+        <aside>
+
+            <!-- Info box -->
+            <div class="info-box" id="infoBox">
+                <h3>Informações</h3>
+                <p style="color:var(--on-surface-variant);font-size:0.85rem;">Carregando…</p>
+            </div>
+
+            <!-- Inscrição -->
+            <form id="formInscricao" style="margin-bottom:1rem;">
+                <input type="hidden" id="usuarioId" value="1">
+                <button type="submit" class="btn-cta">Inscrever-se Agora</button>
+                <p class="cta-note">Vagas limitadas disponíveis</p>
+            </form>
+
+            <!-- Ações editar/excluir -->
+            <div style="display:flex;gap:0.6rem;margin-bottom:1rem;">
+                <button class="btn-outline" style="flex:1;justify-content:center;" onclick="abrirEdicao()">Editar</button>
+                <button class="btn-danger"  style="flex:1;" onclick="excluirEvento()">Excluir</button>
+            </div>
+
+            <!-- Contribuir / upload -->
+            <div class="contribuir-box">
+                <h3>Contribuir</h3>
+                <div class="upload-inner">
+                    <div class="upload-icon-wrap">
+                        <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                    </div>
+                    <h4>Enviar Imagens</h4>
+                    <p>Compartilhe seus registros do evento com outros participantes.</p>
+                    <form id="formUploadImagem">
+                        <label class="btn-file-label">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            Selecionar arquivo (JPEG apenas)
+                            <input type="file" id="arquivoImagem" accept=".jpg,.jpeg,image/jpeg" style="display:none;">
+                        </label>
+                        <button type="submit" class="btn-cta" style="margin-top:0;">Fazer Upload</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Informações úteis -->
+            <div class="useful-info">
+                <h4>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Informações Úteis
+                </h4>
+                <ul>
+                    <li>
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        Estacionamento gratuito no local.
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        Certificado de participação incluso.
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        Wi-fi de alta velocidade disponível.
+                    </li>
+                </ul>
+            </div>
+
+        </aside>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <a href="index.html" class="footer-logo"><span class="git">Git</span><span class="party">Party</span></a>
+        <span>© 2026 GitParty. Todos os direitos reservados.</span>
+        <nav class="footer-nav">
+            <a href="#">Privacidade</a>
+            <a href="#">Termos</a>
+            <a href="#">Suporte</a>
+            <a href="#">Contato</a>
+        </nav>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
